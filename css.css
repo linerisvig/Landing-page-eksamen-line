@@ -358,6 +358,541 @@ button {
 
 
 
+/* HER STARTER FUNKTIONS DELEN */
+
+
+/* Hele sektionen med urbilledet og funktionslisten */
+.features-section {
+  display: grid;
+
+  /* Jeg giver venstre kolonne til uret og højre kolonne til funktionerne. Højre kolonne får mest plads. */
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1640px;
+  margin: 0 auto;
+
+  /* Jeg giver sektionen luft i venstre og højre side. */
+  padding-inline: clamp(20px, 3vw, 48px);
+
+  background-color: var(--white);
+  color: var(--black);
+
+  /* Når brugeren klikker på Features, giver jeg plads til den sticky header over sektionen. */
+  scroll-margin-top: var(--header-height, 0px);
+}
+
+
+/* Venstre del med urbilledet og forklaringerne */
+.features-watch {
+  /* Figuren bliver udgangspunkt for placeringen af forklaringerne. */
+  position: relative;
+
+  /* Jeg fjerner browserens standardmargin på <figure>. */
+  margin: 0;
+}
+
+.features-watch-image {
+  display: block;
+
+  /* Billedet fylder 62 % af figuren, så der er plads til forklaringerne ved siden af. */
+  width: 62%;
+  height: auto;
+  margin-left: auto;
+}
+
+
+/* Den fælles styling af hver knapforklaring */
+.features-callout {
+  /* Jeg kan placere teksten oven på figurens layout ved at bruge left og top. */
+  position: absolute;
+  left: 0;
+  width: 38%;
+
+  margin: 0;
+
+  /* Jeg reserverer plads mellem teksten og stregen. */
+  padding-right: 28px;
+
+  /* Jeg flytter tekstboksen op med halvdelen af dens egen højde, så stregen midt på boksen flugter med urets krone. */
+  transform: translateY(-50%);
+
+  /* Jeg gør skriften fleksibel mellem 13 px og 20 px. */
+  font-size: clamp(13px, 1.3vw, 20px);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+}
+
+/* Jeg placerer forklaringen ud for urets krone. */
+.features-callout--crown {
+  top: 39%;
+}
+
+/* Jeg placerer forklaringen ud for urets sideknap. */
+.features-callout--button {
+  top: 57%;
+}
+
+/* Jeg lader knappens navn og beskrivelse stå på hver sin linje. */
+.features-callout strong,
+.features-callout span {
+  display: block;
+}
+
+/* Jeg tegner stregen fra forklaringen hen mod uret. */
+.features-callout::after {
+  /* Jeg opretter en tom boks, som jeg bruger til at tegne stregen. */
+  content: "";
+  position: absolute;
+
+  /* Stregen sidder midt på forklaringen og helt til højre. */
+  top: 50%;
+  right: 0;
+
+  /* Stregen er 24 px lang og arver tekstens farve. */
+  width: 24px;
+  border-top: 1px solid currentColor;
+}
+
+
+/* Højre del med de to funktionslister */
+.features-lists {
+  display: grid;
+
+  /* Jeg giver de to lister hver sin lige brede kolonne. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+
+  padding-block: 36px;
+}
+
+.features-list {
+  display: grid;
+
+  
+  grid-template-rows: repeat(5, 1fr);
+  gap: clamp(16px, 2.2vw, 34px);
+
+  /* Jeg fjerner listens standardafstand og punkttegn, fordi hvert punkt allerede har sit eget ikon. */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features-list li {
+  /* Flexbox sætter ikonet og teksten ved siden af hinanden. */
+  display: flex;
+
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 26px);
+
+  font-size: clamp(15px, 1.35vw, 22px);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+}
+
+.features-list img {
+  /* Ikonet beholder sin størrelse, når teksten kræver mere plads. */
+  flex-shrink: 0;
+
+  /* Alle ikoner får et lige stort område, der tilpasses skærmen. */
+  width: clamp(28px, 3vw, 48px);
+  height: clamp(28px, 3vw, 48px);
+
+  /* Hele ikonet vises uden at blive strakt eller beskåret. */
+  object-fit: contain;
+}
+
+
+/* Ved 900 px og derunder flytter jeg funktionerne ned under uret. */
+@media (max-width: 900px) {
+  .features-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .features-watch {
+    /* Jeg centrerer figuren og begrænser dens bredde. */
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+
+/* Ved 600 px og derunder tilpasser jeg layoutet til mobil. */
+@media (max-width: 600px) {
+  .features-watch-image {
+    /* Jeg centrerer billedet og begrænser det til højst 240 px. */
+    width: min(62%, 240px);
+    margin-inline: auto;
+  }
+
+  .features-callouts {
+    /* Gruppen med begge forklaringer får plads under billedet. */
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .features-callout {
+    /* Jeg fjerner den absolutte placering, så forklaringerne følger sidens normale rækkefølge under billedet. */
+    position: static;
+    width: auto;
+    padding: 0;
+    transform: none;
+  }
+
+  .features-callout::after {
+    display: none;
+  }
+
+  .features-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features-list {
+    grid-template-rows: none;
+  }
+}
+
+/* HER SLUTTER FUNKTIONS DELEN */
+
+
+
+
+
+
+/* HER STARTER APP DELEN */
+
+
+/* Jeg genbruger den mørke baggrundsfarve og den hvide tekstfarve fra :root. */
+.pulse-app {
+  background-color: var(--pulse-carbon);
+  color: var(--white);
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 7vw, 100px);
+
+  /* Jeg giver plads til den sticky header, når et link hopper til #app. */
+  scroll-margin-top: var(--header-height, 0px);
+}
+
+/* Jeg bruger Grid til at give appskærmene mere plads end downloadområdet. */
+.pulse-app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Appikonet følger kolonnens bredde op til 260 px. */
+.pulse-app-logo {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+}
+
+.pulse-app-download h2 {
+  /* Den begrænsede bredde får overskriften til at dele sig over flere linjer. */
+  max-width: 12ch;
+  margin: 32px 0;
+
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Flexbox placerer de to links under hinanden. De beholder hver deres bredde, fordi de står langs venstre kant. */
+.pulse-app-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* .app-button giver links deres kant og afrunding. Her sætter jeg farven, fordi links ligger uden for footeren. */
+.pulse-app-links .app-button {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.pulse-app-links .app-button:hover,
+.pulse-app-links .app-button:focus-visible {
+  text-decoration: underline;
+}
+
+/* Jeg placerer de tre appskærme i lige brede kolonner. */
+.pulse-app-screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(8px, 2.5vw, 36px);
+
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.pulse-app-screens img {
+  display: block;
+  width: 100%;
+
+  /* Skærmbillederne bevarer deres proportioner, når de bliver mindre. */
+  height: auto;
+}
+
+/* Jeg fordeler de fem aktiviteter i lige brede kolonner. */
+.pulse-app-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pulse-app-timeline li {
+  /* Hvert punkt er udgangspunkt for placeringen af sin pil. */
+  position: relative;
+
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 3px;
+
+  text-align: center;
+  font-size: clamp(13px, 1.3vw, 18px);
+  letter-spacing: 0.12em;
+}
+
+/* En lige bred og høj boks bliver rund med border-radius: 50%. */
+.pulse-app-activity-icon {
+  display: grid;
+  place-items: center;
+
+  width: clamp(48px, 7vw, 104px);
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: 50%;
+
+  background-color: var(--pulse-green);
+}
+
+/* Jeg bruger de grønne varianter fra farvepaletten til at variere cirklerne. */
+.pulse-app-timeline li:first-child .pulse-app-activity-icon {
+  background-color: var(--pulse-green-light);
+}
+
+.pulse-app-timeline li:nth-child(even) .pulse-app-activity-icon,
+.pulse-app-timeline li:last-child .pulse-app-activity-icon {
+  background-color: var(--pulse-green-dark);
+}
+
+.pulse-app-activity-icon img {
+  display: block;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+/* Jeg tegner en dekorativ pil med to kanter på en lille boks. :not(:last-child) betyder, at den sidste aktivitet ikke får en pil. */
+.pulse-app-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+
+  /* Jeg placerer pilen mellem dette punkt og det næste. */
+  top: clamp(20px, 3.2vw, 46px);
+  right: -16px;
+
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* På mindre skærme kommer downloadområdet over appskærmene. */
+@media (max-width: 900px) {
+  .pulse-app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pulse-app-logo {
+    width: min(100%, 160px);
+  }
+}
+
+/* På mobil brydes aktiviteterne over flere rækker. Jeg fjerner pilene, fordi rækkefølgen ikke længere ligger på én linje. */
+@media (max-width: 600px) {
+  .pulse-app-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .pulse-app-timeline li:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/* HER SLUTTER APP DELEN */
+
+
+
+
+
+
+
+/* HER STARTER TRUSTPILOT DELEN */
+
+/* Hele sektionen med løbebilledet i baggrunden. */
+.pulse-reviews {
+  color: var(--black);
+  background-color: var(--white);
+
+  /* Den hvide gradient ligger oven på billedet. Den dæmper billedet, så teksten står tydeligt. */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+    url("Eksamen-billeder/Running-man-reviews.png");
+  background-size: cover;
+  background-position: center;
+
+  padding: clamp(24px, 3.5vw, 52px);
+
+  /* Jeg giver plads til den sticky header, når siden hopper til #reviews. */
+  scroll-margin-top: var(--header-height, 0px);
+}
+
+/* Jeg begrænser indholdets bredde og centrerer det på store skærme. */
+.pulse-reviews-inner {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Flexbox placerer overskriften og logoet ved siden af hinanden. */
+.pulse-reviews-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin-bottom: clamp(24px, 4vw, 52px);
+}
+
+.pulse-reviews-label {
+  margin: 0 0 12px;
+  color: var(--pulse-green-dark);
+  font-size: clamp(13px, 1.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pulse-reviews-header h2 {
+  /* clamp() lader overskriften vokse mellem 28 og 60 px. */
+  margin: 0;
+  font-size: clamp(28px, 4.2vw, 60px);
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+}
+
+.pulse-reviews-logo {
+  display: block;
+  width: clamp(140px, 24vw, 370px);
+  max-width: 100%;
+  height: auto;
+}
+
+/* CSS Grid fordeler de tre kort i lige brede kolonner. */
+.pulse-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 46px);
+}
+
+.pulse-review-card {
+  /* Jeg fjerner standardafstanden på <figure>. */
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 36px);
+
+  /* Den hvide baggrund er let gennemsigtig, så billedet anes bag kortet. */
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.32);
+  border-radius: 24px;
+
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+}
+
+/* Jeg bruger fem lige brede felter, så stjernerne passer til kortets bredde. */
+.pulse-review-stars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 16px);
+
+  max-width: 325px;
+  margin-bottom: clamp(18px, 2.5vw, 36px);
+}
+
+/* CSS laver hver stjerne til en grøn firkant med hvidt symbol. */
+.pulse-review-stars span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+
+  background-color: var(--pulse-green-dark);
+  color: var(--white);
+  font-size: clamp(16px, 2.4vw, 38px);
+  line-height: 1;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Jeg fjerner browserens standardindrykning på citatet. */
+.pulse-review-card blockquote,
+.pulse-review-card blockquote p {
+  margin: 0;
+}
+
+/* Jeg tilføjer citattegn omkring teksten. */
+.pulse-review-card blockquote p::before {
+  content: "”";
+}
+
+.pulse-review-card blockquote p::after {
+  content: "”";
+}
+
+/* Jeg giver navnet lidt afstand fra selve citatet. */
+.pulse-review-card figcaption {
+  margin-top: 20px;
+}
+
+.pulse-reviews-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+
+/* På mindre skærme får kortene én kolonne, så teksten har plads. */
+@media (max-width: 850px) {
+  .pulse-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pulse-review-stars {
+    max-width: 220px;
+  }
+}
+
+/* HER SLUTTER TRUSTPILOT DELEN */
+
+
+
+
+
+
 
 
 

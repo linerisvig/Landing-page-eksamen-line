@@ -118,6 +118,221 @@
     </section>
 
 
+    <!-- Her kommer funktions sektionen -->
+
+    <section class="features-section" id="features" aria-label="PULSE Core features">
+      <figure class="features-watch">
+        <img class="features-watch-image" src="Eksamen-billeder/Funktioner-smartwatch.png" alt="Back of the green PULSE Core watch">
+
+        <!-- Figcaption er billedteksten og samler begge knapforklaringer. -->
+        <figcaption class="features-callouts">
+
+          <!-- features-callout giver begge forklaringer samme grundstyling. features-callout--crown placerer denne forklaring ud for kronen. -->
+          <p class="features-callout features-callout--crown">
+            <strong>Digital crown</strong>
+            <span>Smooth navigation</span>
+          </p>
+
+          <!-- features-callout--button placerer forklaringen ud for sideknappen. -->
+          <p class="features-callout features-callout--button">
+            <strong>Multi-function button</strong>
+            <span>Quick access to your tools</span>
+          </p>
+        </figcaption>
+      </figure>
+
+      <div class="features-lists">
+        <ul class="features-list">
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Hjerte.svg" alt="Heart icon for heartrate">
+            <span>Continuous heart rate monitoring</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Løbe-mand.svg" alt="Running man icon for activity tracking">
+            <span>Automatic activity tracking</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Maane.svg" alt="Moon icon for sleep">
+            <span>Advanced sleep analysis (REM, deep, light + score)</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Stress.svg" alt="Stress waves icon">
+            <span>Stress tracking and guided breathing</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Recovery.svg" alt="Recovery insights icon">
+            <span>Recovery insights (HRV, resting HR, VO₂ max)</span>
+          </li>
+        </ul>
+
+        <ul class="features-list">
+          <li>
+            <img src="Eksamen-billeder/Funktioner/GPS.svg" alt="GPS icon">
+            <span>GPS via smartphone</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Water.svg" alt="Water drop icon">
+            <span>5 ATM water resistance</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Battery.svg" alt="Battery icon">
+            <span>Up to 7 days of battery life</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Charging.svg" alt="Charging lightning icon">
+            <span>Fast charging</span>
+          </li>
+          <li>
+            <img src="Eksamen-billeder/Funktioner/Phone.svg" alt="Phone icon for app">
+            <span>iOS and Android app</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+
+    <!-- Appsektionen. id="app" er målet for links til denne del af siden. -->
+    <section class="pulse-app" id="app" aria-labelledby="pulse-app-title">
+      <div class="pulse-app-layout">
+
+        <!-- Venstre kolonne med appikon, overskrift og downloadlinks. -->
+        <div class="pulse-app-download">
+          <img class="pulse-app-logo" src="Eksamen-billeder/Pulse Athletics App ikon 1.svg" alt="PULSE Athletics App icon">
+
+          <h2 id="pulse-app-title">Download the app here:</h2>
+
+          <!-- Jeg genbruger CSS-klassen .app-button fra footeren. Links peger på appbutikkernes forsider som eksempler. -->
+          <div class="pulse-app-links">
+            <a class="app-button" href="https://apps.apple.com/">App Store</a>
+            <a class="app-button" href="https://play.google.com/store">Google Play</a>
+          </div>
+        </div>
+
+        <!-- Højre kolonne med appskærme og dagens aktiviteter. -->
+        <div class="pulse-app-preview">
+          <div class="pulse-app-screens">
+            <img src="Eksamen-billeder/PULSE-Run.png" alt="1: Running summary in the PULSE app">
+            <img src="Eksamen-billeder/PULSE-Puls.png" alt="Heart rate overview in the PULSE app">
+            <img src="Eksamen-billeder/PULSE-Søvn.png" alt="Sleep analysis in the PULSE app">
+          </div>
+
+        <!-- En nummereret liste passer til aktiviteter i kronologisk rækkefølge. CSS skjuler listetallene og viser pile mellem aktiviteterne. -->
+        <ol class="pulse-app-timeline" role="list" aria-label="Example day with PULSE">
+          <li>
+            <div class="pulse-app-activity-icon">
+              <img src="Eksamen-billeder/Cykel.svg" alt="Cycling icon">
+            </div>
+            <time datetime="07:45">07:45</time>
+            <span>Cycling</span>
+            <span>3.7 km</span>
+          </li>
+
+          <li>
+            <div class="pulse-app-activity-icon">
+              <img src="Eksamen-billeder/Daily.svg" alt="Walking icon">
+            </div>
+            <time datetime="12:30">12:30</time>
+            <span>Daily activity</span>
+            <span>5,867 steps</span>
+          </li>
+
+          <li>
+            <div class="pulse-app-activity-icon">
+              <img src="Eksamen-billeder/Gym.svg" alt="Gym man icon">
+            </div>
+            <time datetime="16:25">16:25</time>
+            <span>Gym</span>
+            <span>55 min.</span>
+          </li>
+
+          <li>
+            <div class="pulse-app-activity-icon">
+              <img src="Eksamen-billeder/Running.svg" alt="Running man icon">
+            </div>
+            <time datetime="19:36">19:36</time>
+            <span>Running</span>
+            <span>5.7 km</span>
+          </li>
+
+          <li>
+            <div class="pulse-app-activity-icon">
+              <img src="Eksamen-billeder/Sleep.svg" alt="Moon/sleep icon">
+            </div>
+            <time datetime="23:15">23:15</time>
+            <span>Sleep</span>
+            <span>8 h 14 min.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- Trustpilot sektion -->
+
+    <!-- id="reviews" gør sektionen til målet for linket i heroen. -->
+    <section class="pulse-reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="pulse-reviews-inner">
+
+        <!-- Overskrift til venstre og logo til højre. -->
+        <header class="pulse-reviews-header">
+          <div>
+            <p class="pulse-reviews-label">The PULSE Community</p>
+            <h2 id="reviews-title">What our community says</h2>
+          </div>
+
+          <img class="pulse-reviews-logo" src="Eksamen-billeder/Trustpilot-header.svg" alt="Trustpilot">
+        </header>
+
+        <!-- Hvert kort samler stjerner, citat og navn i én figur. -->
+        <div class="pulse-reviews-grid">
+
+          <figure class="pulse-review-card" lang="da">
+            <!-- Skærmlæseren får én samlet beskrivelse af de fem stjerner. -->
+            <div class="pulse-review-stars" role="img" aria-label="5 ud af 5 stjerner">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+
+            <!-- blockquote markerer teksten som et citat. -->
+            <blockquote>
+              <p>Diskret design og gode funktioner. Jeg ville gerne have et fitnessarmbånd, som også kunne bruges til studie og arbejde. PULSE Core ser stilrent ud og føles samtidig som et seriøst træningsværktøj.</p>
+            </blockquote>
+
+            <figcaption>– Mikkel</figcaption>
+          </figure>
+
+          <figure class="pulse-review-card" lang="da">
+            <div class="pulse-review-stars" role="img" aria-label="5 ud af 5 stjerner">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+
+            <blockquote>
+              <p>Endelig fokus på restitution. Det bedste ved PULSE Core er, at den ikke kun fortæller mig, hvor meget jeg har trænet, men også hvor godt jeg er restitueret. Det gør det lettere at planlægge min næste træning.</p>
+            </blockquote>
+
+            <figcaption>– Thomas</figcaption>
+          </figure>
+
+          <figure class="pulse-review-card" lang="da">
+            <div class="pulse-review-stars" role="img" aria-label="5 ud af 5 stjerner">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+
+            <blockquote>
+              <p>Perfekt til løb. Puls, tempo, distance og kalorier er lige ved hånden. Jeg behøver næsten aldrig tage telefonen frem, når jeg er ude at løbe.</p>
+            </blockquote>
+
+            <figcaption>– Allan</figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Jeg markerer anmeldelserne som fiktive i eksamensprojektet. -->
+        <p class="pulse-reviews-note">Illustrative reviews for a fictional brand.</p>
+
+      </div>
+    </section>
+
 
 
 
