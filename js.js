@@ -68,3 +68,58 @@ const headerObserver = new ResizeObserver(function () {
 
 // Jeg starter målingen og opdaterer den, hvis højden ændrer sig.
 headerObserver.observe(stickyHeader);
+
+
+
+
+
+// Køb sektion med vandret karrusel
+
+
+const productGallery = document.querySelector(".product-gallery");
+
+if (productGallery) {
+  const productTrack = productGallery.querySelector(".product-gallery-track");
+  const productImages = productTrack.querySelectorAll("img");
+  const productCounter = productGallery.querySelector(".product-gallery-counter");
+  const previousImageButton = productGallery.querySelector(".product-gallery-prev");
+  const nextImageButton = productGallery.querySelector(".product-gallery-next");
+
+  // I JavaScript starter billedrækken ved indeks 0.
+  let currentProductImage = 0;
+
+  function moveProductGallery(direction) {
+    // Jeg skjuler det tidligere billede for skærmlæsere.
+    productImages[currentProductImage].setAttribute("aria-hidden", "true");
+
+    // Resten fra divisionen får rækken til at fortsætte fra sidste til første.
+    currentProductImage =
+      (currentProductImage + direction + productImages.length) % productImages.length;
+
+    // Hvert billede fylder 100 % af vinduet. Jeg flytter rækken én gang pr. indeks.
+    productTrack.style.setProperty("--gallery-offset", `${-100 * currentProductImage}%`);
+
+    // Jeg gør det nye billede tilgængeligt og opdaterer tælleren.
+    productImages[currentProductImage].removeAttribute("aria-hidden");
+    productCounter.textContent = `Image ${currentProductImage + 1} of ${productImages.length}`;
+  }
+
+  previousImageButton.addEventListener("click", function () {
+    moveProductGallery(-1);
+  });
+
+  nextImageButton.addEventListener("click", function () {
+    moveProductGallery(1);
+  });
+}
+
+// Jeg opdaterer farvenavnet, når brugeren vælger en farvecirkel.
+const productColourOptions = document.querySelector(".pulse-product-colours");
+
+if (productColourOptions) {
+  const productColourName = productColourOptions.querySelector(".pulse-product-colour-name");
+
+  productColourOptions.addEventListener("change", function (event) {
+    productColourName.textContent = event.target.value;
+  });
+}
