@@ -14,8 +14,8 @@
   --pulse-carbon: #373636;
 
   /* Øvrige produktfarver */
-  --pulse-sand: ##E4DACA;
-  --pulse-blush: ##F3BBB6;
+  --pulse-sand: #E4DACA;
+  --pulse-blush: #F3BBB6;
 }
 
 
@@ -741,6 +741,197 @@ button {
 
 
 
+/* HER STARTER "CHOOSE YOUR DESIGN" DELEN */
+
+
+/* Jeg tilføjer luft omkring sektionen og plads til den sticky header. */
+.pulse-colours {
+  padding: clamp(32px, 6vw, 80px) clamp(20px, 7.5vw, 100px);
+  background-color: var(--white);
+  color: var(--black);
+  scroll-margin-top: var(--header-height, 0px);
+}
+
+/* CSS Grid giver teksten og billedet hver sin lige brede kolonne. */
+.pulse-colours-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.pulse-colours-brand {
+  margin: 0 0 24px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.pulse-colours h2 {
+  margin: 0 0 16px;
+  font-size: clamp(23px, 2.5vw, 36px);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pulse-colours-description {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.12em;
+}
+
+/* Jeg fjerner fieldsets standardkant og tegner to vandrette streger. */
+.pulse-colour-options {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-block: 1px solid var(--pulse-carbon);
+}
+
+/* Farvevalgene står på en række og kan fortsætte på næste linje. */
+.pulse-colour-options-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+/* Hele labelen er klikbar, både cirklen og farvens navn. */
+.pulse-colour-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 6px;
+  cursor: pointer;
+
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+/* Jeg skjuler browserens standardradioknap visuelt. Den kan stadig vælges med mus, tastatur og skærmlæser. */
+.pulse-colours-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Den yderste cirkel har plads til ringen omkring den valgte farve. */
+.pulse-swatch {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+/* Jeg bruger ::before til at tegne den lille farveprik inde i den store radio knap. */
+.pulse-swatch::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--swatch-colour);
+}
+
+.pulse-swatch--fern {
+  --swatch-colour: var(--pulse-green);
+}
+
+.pulse-swatch--carbon {
+  --swatch-colour: var(--pulse-carbon);
+}
+
+.pulse-swatch--sand {
+  --swatch-colour: var(--pulse-sand);
+}
+
+.pulse-swatch--blush {
+  --swatch-colour: var(--pulse-blush);
+}
+
+/* :checked finder den valgte radioknap. + finder farvecirklen lige efter radioknappen i HTML. */
+.pulse-colour-option input:checked + .pulse-swatch {
+  border-color: var(--black);
+}
+
+/* Jeg viser en ekstra markering, når brugeren navigerer med tastaturet. */
+.pulse-colour-option input:focus-visible + .pulse-swatch {
+  outline: 2px solid var(--pulse-green-dark);
+  outline-offset: 3px;
+}
+
+/* Jeg placerer købsknap og pris på samme række, når der er plads. */
+.pulse-colours-purchase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+/* Jeg bruger samme hoverfarve som på Buy now-knappen i heroen. */
+.pulse-colours-cart:hover {
+  background-color: var(--pulse-green-dark);
+}
+
+.pulse-colours-cart {
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--pulse-carbon);
+  color: var(--white);
+  box-shadow: 2px 3px 4px rgb(0 0 0 / 30%);
+  cursor: pointer;
+
+  font: inherit;
+  font-size: clamp(16px, 1.9vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  /* Baggrundsfarven skifter gradvist på 0,2 sekunder. */
+transition: background-color 0.2s ease;
+}
+
+.pulse-colours-price {
+  margin: 0;
+  font-size: clamp(17px, 1.9vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* Billedet fylder sin kolonne og bevarer sine proportioner. */
+.pulse-colours-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* På mindre skærme placerer jeg billedet under tekst og farvevalg. */
+@media (max-width: 800px) {
+  .pulse-colours-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* HER SLUTTER "CHOOSE YOUR DESIGN" DELEN */
 
 
 

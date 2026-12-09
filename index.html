@@ -268,6 +268,74 @@
     </section>
 
 
+    <!-- Her kommer "Choose your design" sektionen -->
+
+    <!-- id="colours" gør sektionen til målet for linket i footeren. -->
+    <section class="pulse-colours" id="colours" aria-labelledby="colours-title">
+      <div class="pulse-colours-layout">
+
+        <!-- Venstre kolonne med produkttekst, farvevalg og pris. -->
+        <div class="pulse-colours-content">
+          <p class="pulse-colours-brand">PULSE Core</p>
+
+          <h2 id="colours-title">Choose your design</h2>
+
+          <p class="pulse-colours-description">
+            PULSE Core comes in four signature colours.
+            Find the one that fits your style, from workouts to everyday wear.
+          </p>
+
+          <!-- Fieldset samler de fire farvevalg. Alle inputs har samme name, så man kan vælge én farve ad gangen. checked vælger Fern Green, når siden åbnes. -->
+          <fieldset class="pulse-colour-options">
+            <legend class="pulse-colours-sr-only">Choose a colour</legend>
+
+            <div class="pulse-colour-options-list">
+              <label class="pulse-colour-option">
+                <input class="pulse-colours-sr-only" type="radio"
+                        name="pulse-colour" value="fern-green" checked>
+                <span class="pulse-swatch pulse-swatch--fern" aria-hidden="true"></span>
+                <span>Fern Green</span>
+              </label>
+
+              <label class="pulse-colour-option">
+                <input class="pulse-colours-sr-only" type="radio"
+                       name="pulse-colour" value="carbon">
+                <span class="pulse-swatch pulse-swatch--carbon" aria-hidden="true"></span>
+                <span>Carbon</span>
+              </label>
+
+              <label class="pulse-colour-option">
+                <input class="pulse-colours-sr-only" type="radio"
+                      name="pulse-colour" value="sand">
+                <span class="pulse-swatch pulse-swatch--sand" aria-hidden="true"></span>
+                <span>Sand</span>
+              </label>
+
+              <label class="pulse-colour-option">
+                <input class="pulse-colours-sr-only" type="radio"
+                       name="pulse-colour" value="blush">
+                <span class="pulse-swatch pulse-swatch--blush" aria-hidden="true"></span>
+                <span>Blush</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Knappen er klar til at blive koblet til en kurvfunktion. -->
+          <div class="pulse-colours-purchase">
+            <button class="pulse-colours-cart" type="button">Add to cart</button>
+            <p class="pulse-colours-price">1.299 DKK</p>
+          </div>
+        </div>
+
+        <!-- Højre kolonne med ét samlet billede af urene. -->
+        <img class="pulse-colours-image" src="Eksamen-billeder/Farvede-ure-samlet.svg" alt="Front and side views of PULSE Core in Fern Green, Carbon, Sand and Blush">
+
+      </div>
+    </section>
+
+
+
+
     <!-- Trustpilot sektion -->
 
     <!-- id="reviews" gør sektionen til målet for linket i heroen. -->
@@ -332,9 +400,6 @@
 
       </div>
     </section>
-
-
-
 
 
   </main>
